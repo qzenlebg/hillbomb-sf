@@ -8,7 +8,7 @@ export function createEconomy(G) {
     money: 5000, displayMoney: 5000, xp: 0, level: 1, xpInLevel: 0, xpForNext: 1000,
     owned: ['hatch'], current: 'hatch', stats: { jumps: 0, bestAir: 0, bestSpeed: 0, races: 0, wins: 0, bestDrift: 0, distance: 0, nearMisses: 0, smashes: 0 },
     records: {},   // eventId -> best
-    settings: { units: 'mph', volume: 0.9, music: 0.6, sfx: 1, quality: 'high', fog: 'karl', invertY: false },
+    settings: { units: 'mph', volume: 0.9, music: 0.6, sfx: 1, quality: 'high', fog: 'karl', invertY: false, brightness: 1 },
   };
   // XP curve: early levels come fast (a race or two), later ones slow down
   const xpFor = lvl => Math.round(900 + (lvl - 1) * 380 + Math.max(0, lvl - 20) * 220);
