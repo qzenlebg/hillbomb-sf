@@ -18,6 +18,7 @@ export function settingsDefaults(s) {
   if (s.engine == null) s.engine = 1;
   if (s.hudScale == null) s.hudScale = 1;
   if (s.minimapNorth == null) s.minimapNorth = false;
+  if (s.brightness == null) s.brightness = 1;
   return s;
 }
 export function applyAudio(G) {
@@ -204,6 +205,8 @@ export function registerBuiltinTabs(G) {
         { label: 'Quality preset', help: 'Shadows, anti-aliasing, resolution, texture size, map streaming and traffic. Low fits ~2 GB of video memory, High ~3.5 GB. Applies after a restart.', opts: [['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['ultra', 'Ultra']], get: () => s.quality, set: v => { s.quality = v; s.qualityAuto = false; save('quality'); } },
         { label: 'Dynamic resolution', help: 'Lowers the render resolution for a moment when the frame rate drops below 60, so driving stays smooth.', opts: [[true, 'On'], [false, 'Off']], get: () => s.dynres !== false, set: v => { s.dynres = v; if (G.dynres) G.dynres.enabled = v; save('dynres'); } },
         { label: 'Restart to apply', help: 'Saves your progress and reloads the game with the chosen quality.', action: () => { G.economy.save(); location.reload(); } },
+        { sec: 'Display' },
+        { label: 'Brightness', help: 'Overall image brightness. Lower it if daylight looks washed out or blinding on your screen.', slider: [50, 130, 5], fmt: v => v + '%', get: () => Math.round((s.brightness ?? 1) * 100), set: v => { s.brightness = v / 100; if (G.env) G.env.state.brightness = s.brightness; save('brightness'); } },
         { sec: 'Weather' },
         { label: 'Fog', help: 'Karl the Fog rolls in off the Pacific.', opts: [['clear', 'Clear skies'], ['karl', 'Dynamic'], ['thick', 'Pea soup']], get: () => s.fog, set: v => { s.fog = v; if (G.env) G.env.state.fogMode = v; save('fog'); } },
       ] },
